@@ -3,47 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Farmácia - Dosagem</title>
+    <title>Calculadora de Dosagem - FARMABRÁ</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-pagina="dosagem">
     <header>
-        <h1>Calculadora de Dosagem</h1>
+        <div class="topo">
+            <a href="index.html" class="marca-link" aria-label="Voltar para Home">
+                <img src="img/logo.png" alt="Logo da FARMABRÁ" class="logo">
+                <span>FARMABRÁ</span>
+            </a>
+            <div class="topo-acoes">
+                <button type="button" id="btn-tema" class="btn-tema">Modo Escuro</button>
+                <button type="button" id="btn-menu" class="btn-menu" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menu">Menu ☰</button>
+            </div>
+        </div>
     </header>
-
-    <nav>
+    <nav id="nav-principal" aria-label="Menu principal">
         <a href="index.html">Home</a>
         <a href="catalogo.html">Catálogo</a>
         <a href="estoque.html">Estoque</a>
-        <a href="vendas.html">Vendas</a>
+        <a id="link-vendas" href="vendas.html">Vendas</a>
         <a href="receita.html">Receita</a>
-        <a href="dosagem.html">Dosagem</a>
+        <a href="dosagem.html" class="ativo" aria-current="page">Dosagem</a>
         <a href="contato.html">Contato</a>
     </nav>
-
     <main>
+        <h1>Calculadora de Dosagem</h1>
+        <p class="introducao">Simulação matemática para fins didáticos. Informe a dose diária por kg, o peso e a frequência; não utilize o resultado para definir um tratamento.</p>
+
         <section>
-            <h2>Dados para cálculo</h2>
-            <article>
-                <form>
-                    <label for="dose">Dose prescrita</label>
-                    <input type="number" id="dose" name="dose">
+            <h2>Dados do cálculo</h2>
+            <form id="form-dosagem" novalidate>
+                <label for="dose">Dose prescrita (mg/kg por dia)</label>
+                <input type="number" id="dose" name="dose" min="0" step="any" placeholder="Ex.: 10">
 
-                    <label for="peso">Peso</label>
-                    <input type="number" id="peso" name="peso">
+                <label for="peso">Peso do paciente (kg)</label>
+                <input type="number" id="peso" name="peso" min="0" step="any" placeholder="Ex.: 60">
 
-                    <label for="frequencia">Frequência</label>
-                    <input type="text" id="frequencia" name="frequencia">
+                <label for="frequencia">Frequência (vezes ao dia)</label>
+                <select id="frequencia" name="frequencia">
+                    <option value="1">1 vez ao dia (24h em 24h)</option>
+                    <option value="2" selected>2 vezes ao dia (12h em 12h)</option>
+                    <option value="3">3 vezes ao dia (8h em 8h)</option>
+                    <option value="4">4 vezes ao dia (6h em 6h)</option>
+                </select>
 
-                    <button type="button">Calcular</button>
-                </form>
+                <button type="submit">Calcular dosagem</button>
+                <button type="reset" class="botao-secundario">Limpar</button>
+                <div id="erro-dosagem" aria-live="polite"></div>
 
-                <p>O cálculo ainda não desenvolvido.</p>
-            </article>
+            </form>
+
+            <div id="resultado-dosagem" class="documento-gerado" hidden></div>
         </section>
     </main>
-<footer>
-    <h2>Farmácia e Fármacos</h2>
-</footer>
+    <footer>
+        <p>FARMABRÁ &bull; Farmácia e Saúde</p>
+    </footer>
+
+    <script src="js/dados.js"></script>
+    <script src="js/paginas.js"></script>
 </body>
 </html>

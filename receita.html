@@ -3,55 +3,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Farmácia - Receita</title>
+    <title>Geração de Receita - FARMABRÁ</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-pagina="receita">
     <header>
-        <h1>Geração de Receita</h1>
+        <div class="topo">
+            <a href="index.html" class="marca-link" aria-label="Voltar para Home">
+                <img src="img/logo.png" alt="Logo da FARMABRÁ" class="logo">
+                <span>FARMABRÁ</span>
+            </a>
+            <div class="topo-acoes">
+                <button type="button" id="btn-tema" class="btn-tema">Modo Escuro</button>
+                <button type="button" id="btn-menu" class="btn-menu" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menu">Menu ☰</button>
+            </div>
+        </div>
     </header>
-
-    <nav>
+    <nav id="nav-principal" aria-label="Menu principal">
         <a href="index.html">Home</a>
         <a href="catalogo.html">Catálogo</a>
         <a href="estoque.html">Estoque</a>
-        <a href="vendas.html">Vendas</a>
-        <a href="receita.html">Receita</a>
+        <a id="link-vendas" href="vendas.html">Vendas</a>
+        <a href="receita.html" class="ativo" aria-current="page">Receita</a>
         <a href="dosagem.html">Dosagem</a>
         <a href="contato.html">Contato</a>
     </nav>
-
     <main>
+        <h1>Geração de Receita</h1>
+        <p class="introducao no-print">Preencha dados fictícios para visualizar e imprimir um modelo acadêmico de receita, sem validade médica.</p>
+
         <section>
-            <h2>Dados da receita</h2>
-            <article>
-          
-                <form>
-                    <label for="paciente">Paciente</label>
-                    <input type="text" id="paciente" name="paciente">
+            <h2 class="no-print">Dados da receita</h2>
+            <form id="form-receita" novalidate>
+                <label for="paciente">Nome do paciente *</label>
+                <input type="text" id="paciente" name="paciente" placeholder="Nome do paciente">
 
-                    <label for="medico">Médico</label>
-                    <input type="text" id="medico" name="medico">
+                <label for="medico">Nome do médico *</label>
+                <input type="text" id="medico" name="medico" placeholder="Nome do profissional">
 
-                    <label for="crm">CRM</label>
-                    <input type="text" id="crm" name="crm">
+                <label for="crm">CRM *</label>
+                <input type="text" id="crm" name="crm" placeholder="Ex.: CRM/RS 12345">
 
-                    <label for="medicamento">Medicamento</label>
-                    <input type="text" id="medicamento" name="medicamento">
+                <label for="medicamento">Medicamento *</label>
+                <input type="text" id="medicamento" name="medicamento" placeholder="Nome do medicamento">
 
-                    <label for="dosagem">Dosagem</label>
-                    <input type="text" id="dosagem" name="dosagem">
+                <label for="dosagem">Dosagem prescrita</label>
+                <input type="text" id="dosagem" name="dosagem" placeholder="Ex.: 500 mg">
 
-                    <label for="posologia">Posologia</label>
-                    <textarea id="posologia" name="posologia" rows="4"></textarea>
+                <label for="posologia">Posologia</label>
+                <textarea id="posologia" name="posologia" rows="4" placeholder="Descreva a posologia"></textarea>
 
-                    <button type="submit">Gerar</button>
-                </form>
-            </article>
+                <button type="submit">Gerar receita</button>
+                <button type="reset" class="botao-secundario">Limpar</button>
+                <div id="erro-receita" aria-live="polite"></div>
+
+            </form>
+
+            <div id="receita-gerada" class="documento-gerado" hidden></div>
         </section>
     </main>
-<footer>
-    <h2>Farmácia e Fármacos</h2>
-</footer>
+    <footer>
+        <p>FARMABRÁ &bull; Farmácia e Saúde</p>
+    </footer>
+
+    <script src="js/dados.js"></script>
+    <script src="js/paginas.js"></script>
 </body>
 </html>
